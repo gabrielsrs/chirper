@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\Register;
 use App\Http\Controllers\Auth\Login;
 use App\Http\Controllers\Auth\Logout;
 use App\Http\Controllers\ChirpController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ChirpController::class, 'index']);
@@ -15,6 +16,9 @@ Route::middleware('auth')->group(function() {
     Route::delete('/chirps/{chirp}', [ChirpController::class, 'destroy']);
 
     Route::post('/logout', Logout::class);
+
+    Route::get('/profile', [ProfileController::class, 'index']);
+    Route::patch('/profile/{user}', [ProfileController::class, 'update']);
 });
 
 Route::view('/register', 'auth.register')
